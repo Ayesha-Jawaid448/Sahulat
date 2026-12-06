@@ -10,6 +10,15 @@ import Payment from './models/Payment.js';
 import Counter from './models/Counter.js';
 import Notification from './models/Notification.js';
 
+const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/sahulat';
+const localHosts = new Set(['localhost', '127.0.0.1', '[::1]']);
+let mongoHost;
+try { mongoHost = new URL(mongoUri).hostname; } catch {}
+if (!localHosts.has(mongoHost) && process.env.ALLOW_SEED_WIPE !== 'true') {
+  console.error('Refusing to seed a non-local MongoDB database because seeding deletes existing data. Set ALLOW_SEED_WIPE=true only for a disposable database.');
+  process.exit(1);
+}
+
 await connectDB();
 await Promise.all([User, Service, Booking, Payment, Counter, Notification].map((m) => m.deleteMany({})));
 await BookingHistory.collection.deleteMany({}); // bypass the immutability guard (seed only)

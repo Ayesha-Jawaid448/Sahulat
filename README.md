@@ -13,9 +13,9 @@ This project was built with the help of GitHub Copilot as an AI coding assistant
 ```bash
 # 1. API
 cd server
-cp .env.example .env      # set MONGO_URI and JWT_SECRET if needed
+cp .env.example .env      # set MONGO_URI and JWT_SECRET
 npm install
-npm run seed              # creates demo users, services, bookings
+npm run seed              # clears app collections, then creates demo users/services/bookings
 npm run dev               # http://localhost:5000
 
 # 2. Frontend (new terminal)
@@ -38,6 +38,7 @@ npm run dev               # http://localhost:5173
 | Provider (verified, Home Services) | provider4@sahulat.pk | Provider@123 |
 
 Admin sign-up on the register page needs the invite code from `.env` (`ADMIN_INVITE_CODE`).
+The seed command refuses non-local MongoDB URIs unless `ALLOW_SEED_WIPE=true` is explicitly set. Only enable that for a disposable database; seeding deletes existing app data.
 
 ## Where each core task lives
 
