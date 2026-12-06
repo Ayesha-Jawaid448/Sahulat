@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { min-width: 320px; background: #F5F7F2; }
+body {
+	@apply bg-sand text-ink antialiased;
+	background-image: linear-gradient(135deg, rgba(39, 131, 106, .035), transparent 38%), repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(25, 52, 46, .018) 32px);
+}
+
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #E8A43A; outline-offset: 3px; }
+::selection { color: #123E32; background: #D9EFE5; }
+
+.app-main > * { animation: enter 420ms cubic-bezier(.2, .75, .25, 1) both; }
+@keyframes enter {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
